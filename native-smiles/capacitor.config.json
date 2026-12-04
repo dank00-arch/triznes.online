@@ -1,0 +1,13 @@
+{
+  "appId": "online.triznes.smiles",
+  "appName": "TRIZNES Smiles",
+  "webDir": "www",
+  "server": {
+    "iosScheme": "capacitor",
+    "hostname": "localhost"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#09051a"
+  }
+}
