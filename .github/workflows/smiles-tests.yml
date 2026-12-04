@@ -1,0 +1,17 @@
+name: SMILES integration safety
+on:
+  pull_request:
+    paths: ['smiles/**', 'supabase/functions/apollon-core-gateway/**', 'supabase/functions/triznes-provider-probe/**', 'native-smiles/**', 'tests/smiles-*', '.github/workflows/smiles-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check smiles/smiles.js && node --check smiles/sw.js
+      - run: node --test tests/smiles-gateway.test.mjs tests/participant-access.test.cjs

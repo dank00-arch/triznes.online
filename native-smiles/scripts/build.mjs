@@ -1,0 +1,14 @@
+import {mkdir,cp,readFile,writeFile,rm} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {build} from 'esbuild';
+const here=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(here,'www');
+await rm(out,{recursive:true,force:true});
+await mkdir(out,{recursive:true});
+await cp(path.join(here,'../smiles'),out,{recursive:true});
+await build({entryPoints:[path.join(here,'src/bridge.js')],bundle:true,format:'iife',outfile:path.join(out,'native.js'),target:'safari15',minify:true});
+let html=await readFile(path.join(out,'index.html'),'utf8');
+html=html.replace('</head>','<script src="./native.js" defer></script></head>');
+await writeFile(path.join(out,'index.html'),html);
+console.log('SMILES native web assets built. No signing credentials included.');

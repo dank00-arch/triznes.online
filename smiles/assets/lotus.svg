@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="pnGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F527B7"/>
+      <stop offset="50%" stop-color="#E9B75C"/>
+      <stop offset="100%" stop-color="#8CEFFF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" stroke="url(#pnGrad)" stroke-width="2.5" fill="#09050D"/>
+  <path d="M60 22C69 38 72 52 60 66C48 52 51 38 60 22Z" stroke="#F527B7" stroke-width="2.4" fill="rgba(245,39,183,0.18)"/>
+  <path d="M32 42C48 44 57 53 60 66C45 64 36 55 32 42Z" stroke="#8CEFFF" stroke-width="2.2" fill="rgba(140,239,255,0.14)"/>
+  <path d="M88 42C72 44 63 53 60 66C75 64 84 55 88 42Z" stroke="#8CEFFF" stroke-width="2.2" fill="rgba(140,239,255,0.14)"/>
+  <path d="M40 76C47 84 73 84 80 76" stroke="#E9B75C" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="48" cy="64" r="2.5" fill="#E9B75C"/>
+  <circle cx="72" cy="64" r="2.5" fill="#E9B75C"/>
+</svg>
